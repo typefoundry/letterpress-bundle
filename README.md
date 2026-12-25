@@ -8,10 +8,10 @@
 
 HTML emails for Symfony: the markup is components, the look is CSS.
 
-**[See 34 emails with their code](https://typefoundry.github.io/letterpress-preview/)** ·
+**[What it does, with examples](https://typefoundry.github.io/letterpress-preview/symfony/)** ·
 [Guide](https://typefoundry.github.io/letterpress-twig-docs/)
 
-[![A demo email beside its Twig code](https://typefoundry.github.io/letterpress-preview/screenshot.png)](https://typefoundry.github.io/letterpress-preview/)
+[![The preview: an email beside its Twig code](https://typefoundry.github.io/letterpress-preview/screenshot.png)](https://typefoundry.github.io/letterpress-preview/symfony/)
 
 ```twig
 <Html>
@@ -44,7 +44,7 @@ $html = $this->emailRenderer->render(new WelcomeEmail(name: 'Ann', url: $url));
 - **Works in Outlook and Gmail**: tables, inlined CSS, columns that stack on phones, dark mode, a text version.
 - **30 components**, and your own: a template, or a class with `#[AsEmailComponent]`.
 - **Themes** are CSS files. Tailwind is optional.
-- **Substitutions** of Unisender Go, Amazon SES, Postmark and Mailchimp.
+- **Substitutions** of your mail service.
 - **Symfony Mailer and Notifier** out of the box.
 - **A preview** at `/_email`: phones, dark mode, Can I email. In a package of its own, for dev.
 
