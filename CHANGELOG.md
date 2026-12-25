@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## 1.0.0
 
 -   **BC break**: the development tools are a package of their own, `typefoundry/letterpress-dev-bundle`: the preview, the
     profiler panel, `letterpress:export`, `letterpress:lint` and `letterpress:web-types`. This bundle builds and sends the
@@ -243,7 +243,7 @@
 -   The preview shows the Twig template of the e-mail, highlighted: the Twig view (5)
 -   `letterpress:web-types`: no more malformed UTF-8 when a description has a character with the byte 0x85
 
-## 1.0.0
+## Before 1.0.0
 
 -   Initial release: the library and its Symfony bundle in one package,
     as `typefoundry/letterpress-bundle`

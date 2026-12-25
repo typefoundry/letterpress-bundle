@@ -4,8 +4,7 @@
 
 > [!WARNING]
 > **An independent open source package. Not affiliated with or endorsed by Symfony SAS or the Twig project.**
-> It is not published on Packagist and is not maintained by the Symfony team: install it from a local
-> path repository only.
+> It is not maintained by the Symfony team.
 
 HTML emails for Symfony: the markup is components, the look is CSS.
 
@@ -55,9 +54,9 @@ Without Symfony: `typefoundry/letterpress-twig`. Both are built on the core, `ty
 
 ## Resources
 
-- [Guide](../letterpress-twig-docs/index.md): from the installation to sending
-- [Components](../letterpress-twig-docs/components.md): every tag, and the CSS it reads
-- Examples: [without a framework](../letterpress-twig/examples), [Symfony](../letterpress-twig-docs/examples/symfony)
+- [Guide](https://typefoundry.github.io/letterpress-twig-docs/): from the installation to sending
+- [Components](https://typefoundry.github.io/letterpress-twig-docs/components.html): every tag, and the CSS it reads
+- Examples: [without a framework](https://github.com/typefoundry/letterpress-twig/tree/main/examples), [Symfony](https://github.com/typefoundry/letterpress-twig-docs/tree/main/examples/symfony)
 - [Changelog](CHANGELOG.md)
 
 ## Third-party data
