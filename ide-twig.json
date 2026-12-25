@@ -1,0 +1,6 @@
+{
+    "namespaces": [
+        { "namespace": "Email", "path": "templates/components" },
+        { "path": "templates" }
+    ]
+}
