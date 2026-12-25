@@ -1,6 +1,6 @@
 # Letterpress
 
-[![CI](https://github.com/typefoundry/letterpress-bundle/actions/workflows/ci.yml/badge.svg)](https://github.com/typefoundry/letterpress-bundle/actions/workflows/ci.yml) [![PHPStan level 6](https://img.shields.io/badge/PHPStan-level%206-brightgreen.svg)](phpstan.dist.neon) [![PHP 8.2 | 8.3 | 8.4](https://img.shields.io/badge/PHP-8.2%20%7C%208.3%20%7C%208.4-777BB4.svg?logo=php&logoColor=white)](composer.json) [![Symfony 6.4 | 7](https://img.shields.io/badge/Symfony-6.4%20%7C%207-000000.svg?logo=symfony&logoColor=white)](composer.json)
+[![CI](https://github.com/typefoundry/letterpress-bundle/actions/workflows/ci.yml/badge.svg)](https://github.com/typefoundry/letterpress-bundle/actions/workflows/ci.yml) [![PHPStan level 6](https://img.shields.io/badge/PHPStan-level%206-brightgreen.svg)](phpstan.dist.neon) [![PHP 8.2 | 8.3 | 8.4](https://img.shields.io/badge/PHP-8.2%20%7C%208.3%20%7C%208.4-777BB4.svg?logo=php&logoColor=white)](composer.json) [![Symfony 6.4 | 7 | 8](https://img.shields.io/badge/Symfony-6.4%20%7C%207%20%7C%208-000000.svg?logo=symfony&logoColor=white)](composer.json)
 
 > [!WARNING]
 > **An independent open source package. Not affiliated with or endorsed by Symfony SAS or the Twig project.**

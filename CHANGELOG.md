@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.1.0
+
+-   Symfony 8
+
 ## 1.0.0
 
 -   **BC break**: the development tools are a package of their own, `typefoundry/letterpress-dev-bundle`: the preview, the
