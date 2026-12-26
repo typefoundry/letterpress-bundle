@@ -3,7 +3,6 @@
         "Typefoundry\\LetterpressBundle\\LetterpressBundle": ["all"]
     },
     "copy-from-recipe": {
-        "config/": "%CONFIG_DIR%/",
-        "templates/": "templates/"
+        "config/": "%CONFIG_DIR%/"
     }
 }
