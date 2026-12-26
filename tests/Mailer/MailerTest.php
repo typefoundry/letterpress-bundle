@@ -54,6 +54,16 @@ final class MailerTest extends TestCase
         self::assertTrue($email->isRendered());
     }
 
+    public function testAnEmailOfAnotherTemplateFolderOfTwig(): void
+    {
+        // twig.paths and the templates of the bundles
+        $email = (new TemplatedEmail())->htmlTemplate('@Shop/welcome.html.twig')->context(['name' => 'Ann']);
+        self::renderer()->render($email);
+
+        self::assertStringNotContainsString('<Button', (string) $email->getHtmlBody());
+        self::assertSame('Hi Ann (https://shop.test)', $email->getTextBody());
+    }
+
     public function testTheOtherTemplatesAreRenderedBySymfony(): void
     {
         $email = (new TemplatedEmail())->htmlTemplate('plain.html.twig')->context(['name' => 'Ann']);
@@ -164,7 +174,10 @@ final class MailerTest extends TestCase
         $container->register('cache.email_test', ArrayAdapter::class);
 
         // As TwigBundle registers them
-        $container->register('twig.loader', FilesystemLoader::class)->setArguments([[__DIR__.'/Fixtures/templates']]);
+        $container->register('twig.loader.native_filesystem', FilesystemLoader::class)
+            ->addMethodCall('addPath', [__DIR__.'/Fixtures/shop', 'Shop'])
+            ->addMethodCall('addPath', [__DIR__.'/Fixtures/templates/']);
+        $container->setAlias('twig.loader', 'twig.loader.native_filesystem');
         $container->register('twig', Environment::class)->setArguments([new Reference('twig.loader')]);
         $container->register('twig.mime_body_renderer', BodyRenderer::class)->setArguments([new Reference('twig')]);
         $container->setAlias('test.body_renderer', 'twig.mime_body_renderer')->setPublic(true);

@@ -46,6 +46,8 @@ final class EmailComponentPass implements CompilerPassInterface
             return;
         }
 
+        $this->addPathsOfTwig($container);
+
         $anonymousTemplateDirectory = $container->getDefinition(LetterpressBundle::REGISTRY_ID)->getArgument(1);
 
         $metadata = [];
@@ -70,6 +72,33 @@ final class EmailComponentPass implements CompilerPassInterface
         if ($container->has('twig.runtime_loader')) {
             $container->getDefinition(LetterpressBundle::TWIG_ID)
                 ->addMethodCall('addRuntimeLoader', [new Reference('twig.runtime_loader')]);
+        }
+    }
+
+    /**
+     * The template folders of the Twig of the application (twig.paths) and of its bundles (@Shop/email.html.twig), after
+     * the ones of "letterpress.paths": an e-mail there was not found and was sent as it is written, <Button> and all.
+     */
+    private function addPathsOfTwig(ContainerBuilder $container): void
+    {
+        if (!$container->hasDefinition(LetterpressBundle::TWIG_LOADER_ID) || !$container->hasDefinition('twig.loader.native_filesystem')) {
+            return;
+        }
+        $loader = $container->getDefinition(LetterpressBundle::TWIG_LOADER_ID);
+        $key = static fn (array $arguments): string => serialize([
+            rtrim((string) $container->getParameterBag()->resolveValue($arguments[0]), '/'),
+            $arguments[1] ?? FilesystemLoader::MAIN_NAMESPACE,
+        ]);
+        $known = [];
+        foreach ($loader->getMethodCalls() as [$method, $arguments]) {
+            if ('addPath' === $method) {
+                $known[$key($arguments)] = true;
+            }
+        }
+        foreach ($container->getDefinition('twig.loader.native_filesystem')->getMethodCalls() as [$method, $arguments]) {
+            if ('addPath' === $method && \is_string($arguments[0] ?? null) && !isset($known[$key($arguments)])) {
+                $loader->addMethodCall('addPath', $arguments);
+            }
         }
     }
 

@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.1.1
+
+-   The e-mails in the template folders of Twig, `twig.paths` and the ones of the bundles (`@Shop/welcome.html.twig`), are
+    built without `letterpress.paths`: they were sent as they are written, with `<Button>` in the HTML
+
 ## 1.1.0
 
 -   Symfony 8
