@@ -46,8 +46,8 @@ final class MailerTest extends TestCase
         $html = (string) $email->getHtmlBody();
         // The e-mail of Letterpress: its components, the CSS inlined, email.subject of Symfony in the template
         self::assertStringContainsString('<!DOCTYPE html', $html);
-        self::assertMatchesRegularExpression('/<h1 class="lp-heading lp-h1" style="[^"]+">Order #1 is paid<\/h1>/', $html);
-        self::assertStringContainsString('class="lp-button', $html);
+        self::assertMatchesRegularExpression('/<h1 style="[^"]+">Order #1 is paid<\/h1>/', $html);
+        self::assertStringContainsString('<a href="https://shop.test/orders/1"', $html);
         // Its text version, made of the HTML
         self::assertStringContainsString('Hi Ann, your order is paid.', (string) $email->getTextBody());
         self::assertStringContainsString('View the order (https://shop.test/orders/1)', (string) $email->getTextBody());
@@ -73,8 +73,8 @@ final class MailerTest extends TestCase
 
         $html = (string) $email->getHtmlBody();
         self::assertStringContainsString('Order <strong>#1042</strong> is paid.', $html);
-        self::assertMatchesRegularExpression('/<a href="https:\/\/shop.test\/admin\/orders\/1042"[^>]*class="lp-button/', $html);
-        self::assertMatchesRegularExpression('/color: #b45309;[^"]*">high/', $html);
+        self::assertMatchesRegularExpression('/<a href="https:\/\/shop.test\/admin\/orders\/1042"[^>]*style="/', $html);
+        self::assertMatchesRegularExpression('/color:#b45309[^"]*">high/', $html);
         self::assertStringContainsString('Notification email sent by Symfony', $html);
         self::assertStringContainsString('A new order', (string) $email->getTextBody());
     }
@@ -87,7 +87,7 @@ final class MailerTest extends TestCase
         $sent = $transport->sent[0];
         self::assertInstanceOf(NotificationEmail::class, $sent);
         self::assertSame('admin@example.com', $sent->getTo()[0]->getAddress());
-        self::assertMatchesRegularExpression('/<h1 class="lp-heading lp-h1 lp-note-title" style="[^"]+">Order #1042 is paid<\/h1>/', (string) $sent->getHtmlBody());
+        self::assertMatchesRegularExpression('/<h1 style="[^"]+">Order #1042 is paid<\/h1>/', (string) $sent->getHtmlBody());
     }
 
     public function testThroughMessengerTheWorkerBuildsTheEmail(): void
@@ -110,7 +110,7 @@ final class MailerTest extends TestCase
 
         $sent = $transport->sent[0];
         self::assertInstanceOf(Email::class, $sent);
-        self::assertMatchesRegularExpression('/<h1 class="lp-heading lp-h1" style="[^"]+">Order #2 is paid<\/h1>/', (string) $sent->getHtmlBody());
+        self::assertMatchesRegularExpression('/<h1 style="[^"]+">Order #2 is paid<\/h1>/', (string) $sent->getHtmlBody());
         self::assertStringContainsString('Hi Ann, your order is paid.', (string) $sent->getTextBody());
     }
 

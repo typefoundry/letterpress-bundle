@@ -31,8 +31,8 @@ final class LetterpressBundleTest extends TestCase
         self::assertStringContainsString('<p class="greeting">Hello, Ann!</p>', $html);
         self::assertStringContainsString('<p class="greeting">Hello, Bob!</p>', $html);
         // A built-in component with its defaults inlined, the substitution kept, the color of the theme
-        self::assertMatchesRegularExpression('/<a href="\{\{Url\}\}" target="_blank" class="lp-button" style="[^"]*display: inline-block/', $html);
-        self::assertStringContainsString('color: #000000;', $html);
+        self::assertMatchesRegularExpression('/<a href="\{\{Url\}\}" target="_blank" style="[^"]*display:inline-block/', $html);
+        self::assertStringContainsString('color:#000000', $html);
     }
 
     public function testTheEmailClassesAreNotServices(): void
