@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.1.2
+
+-   A component with its data in the constructor, `__construct(public array $items)`, is no service: the container was not
+    compiled with it
+
 ## 1.1.1
 
 -   The e-mails in the template folders of Twig, `twig.paths` and the ones of the bundles (`@Shop/welcome.html.twig`), are

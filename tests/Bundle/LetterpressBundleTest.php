@@ -16,6 +16,7 @@ use Typefoundry\LetterpressBundle\Infrastructure\DependencyInjection\ThemeConfig
 use Typefoundry\LetterpressBundle\LetterpressBundle;
 use Typefoundry\LetterpressBundle\Tests\Bundle\Fixtures\Greeting;
 use Typefoundry\LetterpressBundle\Tests\Bundle\Fixtures\GreetingTexts;
+use Typefoundry\LetterpressBundle\Tests\Bundle\Fixtures\Offer;
 use Typefoundry\LetterpressBundle\Tests\Bundle\Fixtures\WelcomeEmail;
 
 final class LetterpressBundleTest extends TestCase
@@ -33,6 +34,17 @@ final class LetterpressBundleTest extends TestCase
         // A built-in component with its defaults inlined, the substitution kept, the color of the theme
         self::assertMatchesRegularExpression('/<a href="\{\{Url\}\}" target="_blank" style="[^"]*display:inline-block/', $html);
         self::assertStringContainsString('color:#000000', $html);
+    }
+
+    public function testAComponentWithItsDataInTheConstructor(): void
+    {
+        $renderer = $this->container()->get(EmailRenderer::class);
+        self::assertInstanceOf(EmailRenderer::class, $renderer);
+
+        $html = $renderer->render('offers.html.twig', ['offer' => new Offer('Lamp')]);
+
+        self::assertStringContainsString('<p class="offer">Lamp</p>', $html);
+        self::assertStringContainsString('<p class="offer">Book</p>', $html);
     }
 
     public function testTheEmailClassesAreNotServices(): void
@@ -216,6 +228,8 @@ final class LetterpressBundleTest extends TestCase
         // As the resource loading of an application makes it: an autoconfigured definition
         $container->register(WelcomeEmail::class)->setAutoconfigured(true);
         $container->register(Greeting::class)->setAutowired(true)->setAutoconfigured(true);
+        // As the resource of src/ registers it: its constructor takes data, not services
+        $container->register(Offer::class)->setAutowired(true)->setAutoconfigured(true);
 
         $container->compile();
 

@@ -12,6 +12,7 @@ use Twig\Loader\FilesystemLoader;
 use Typefoundry\Letterpress\Component\BuiltinComponents;
 use Typefoundry\Letterpress\Component\ComponentMetadata;
 use Typefoundry\Letterpress\Component\ComponentRegistry;
+use Typefoundry\Letterpress\Component\PropsMounter;
 use Typefoundry\Letterpress\Css\CssFrameworkInterface;
 use Typefoundry\Letterpress\Theme\Theme;
 use Typefoundry\Letterpress\Theme\ThemeChecker;
@@ -61,7 +62,9 @@ final class EmailComponentPass implements CompilerPassInterface
                 $metadata[] = new Definition(ComponentMetadata::class, [$tag['name'], $template, $class]);
                 $known[(string) $tag['name']] = $class;
             }
-            $components[$class] = new Reference($id);
+            if (!$this->takesData($container, $class)) {
+                $components[$class] = new Reference($id);
+            }
         }
         $this->checkThemes($container, $known, (string) $anonymousTemplateDirectory);
 
@@ -73,6 +76,24 @@ final class EmailComponentPass implements CompilerPassInterface
             $container->getDefinition(LetterpressBundle::TWIG_ID)
                 ->addMethodCall('addRuntimeLoader', [new Reference('twig.runtime_loader')]);
         }
+    }
+
+    /**
+     * __construct(public array $items): made of the props of its tag or by the application, not a service.
+     */
+    private function takesData(ContainerBuilder $container, string $class): bool
+    {
+        if (!class_exists($class)) {
+            return false;
+        }
+        foreach (PropsMounter::constructorProps($class) as $parameter) {
+            $type = $parameter->getType();
+            if (!$type instanceof \ReflectionNamedType || $type->isBuiltin() || !$container->has($type->getName())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
